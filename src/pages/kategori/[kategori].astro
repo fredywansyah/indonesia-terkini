@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { CATEGORIES } from '../../lib/site';
+export async function getStaticPaths(){
+  return CATEGORIES.map(c=>({params:{kategori:c.slug},props:{cat:c}}));
+}
+const { cat } = Astro.props;
+const posts = (await getCollection('berita',({data})=>!data.draft && data.category===cat.slug))
+  .sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+---
+<Base title={cat.name} description={cat.desc}>
+<main class="wrap">
+  <div class="page-head"><span class="kicker">Kanal</span><h1>{cat.name}</h1><p>{cat.desc}</p></div>
+  {posts.length ? <div class="grid3">{posts.map(p=><ArticleCard post={p} />)}</div>
+    : <div class="empty">Belum ada artikel di kanal ini. Redaksi sedang menyiapkan liputannya.</div>}
+  <AdSlot />
+</main>
+</Base>

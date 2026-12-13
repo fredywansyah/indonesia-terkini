@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+<Base title="Info Iklan" description="Ruang iklan Indonesia Terkini: banner, kotak samping, dan advertorial berlabel jelas.">
+<main class="wrap"><article class="article">
+  <span class="kicker">Iklan</span>
+  <div class="page-head"><h1>Beriklan tanpa mengganggu pembaca.</h1></div>
+  <div class="prose">
+    <p>Kami menyediakan banner atas, kotak samping, banner dalam artikel, dan advertorial berlabel jelas. Penempatan dibatasi agar pengalaman membaca tetap nyaman.</p>
+    <p>Hubungi <a href={`mailto:${SITE.email}`}>{SITE.email}</a> untuk rate card dan jadwal tayang.</p>
+  </div>
+</article></main>
+</Base>

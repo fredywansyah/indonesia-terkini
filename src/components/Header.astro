@@ -1,0 +1,21 @@
+---
+import { CATEGORIES, SITE } from '../lib/site';
+const path = Astro.url.pathname;
+const today = new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'}).format(new Date());
+---
+<div class="topbar"><div class="wrap">
+  <span>{today}</span>
+  <span class="hide-m">{SITE.tagline}</span>
+  <span><a href="/tentang/">Tentang</a> &nbsp;·&nbsp; <a href="/redaksi/">Redaksi</a> &nbsp;·&nbsp; <a href="/admin/">Panel Redaksi</a></span>
+</div></div>
+<header class="wrap masthead">
+  <a class="logo" href="/" aria-label="Indonesia Terkini — Beranda"><img src="/logo.svg" alt="Logo Indonesia Terkini" width="260" height="62" /></a>
+  <p class="tagline">Jernih. Cepat. Relevan.<br/>Untuk pembaca Indonesia usia 20–35 tahun.</p>
+  <a class="subscribe" href="#newsletter">Berlangganan gratis</a>
+</header>
+<nav class="nav" aria-label="Kategori berita"><div class="wrap">
+  <a href="/" class={path==='/'?'active':''}>Terbaru</a>
+  {CATEGORIES.map(c=><a href={`/kategori/${c.slug}/`} class={path.startsWith(`/kategori/${c.slug}`)?'active':''}>{c.name}</a>)}
+  <span class="spacer"></span>
+  <a class="searchlink" href="/cari/">⌕ Cari berita</a>
+</div></nav>

@@ -1,0 +1,86 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { catName, fmtDate, SITE } from '../../lib/site';
+export async function getStaticPaths(){
+  const posts = await getCollection('berita',({data})=>!data.draft);
+  return posts.map(p=>({params:{slug:p.id},props:{post:p,all:posts}}));
+}
+const { post, all } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const related = all.filter(p=>p.id!==post.id && (p.data.category===d.category || p.data.tags.some(t=>d.tags.includes(t))))
+  .sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).slice(0,3);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const shareText = encodeURIComponent(d.title);
+const shareUrl = encodeURIComponent(url);
+const initials = d.author.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const jsonLd = {
+  '@context':'https://schema.org','@type':'NewsArticle',
+  headline:d.title, description:d.description,
+  image:[new URL(d.image, Astro.site).href],
+  datePublished:d.pubDate.toISOString(),
+  dateModified:(d.updatedDate||d.pubDate).toISOString(),
+  author:{'@type':'Person',name:d.author},
+  publisher:{'@type':'Organization',name:SITE.name,logo:{'@type':'ImageObject',url:new URL('/logo.svg',Astro.site).href}},
+  mainEntityOfPage:url, articleSection:catName(d.category), keywords:d.tags.join(', '),
+};
+---
+<Base title={d.title} description={d.description} image={d.image} type="article" jsonLd={jsonLd}>
+<main class="wrap">
+<article class="article">
+  <nav class="breadcrumb"><a href="/">Beranda</a> › <a href={`/kategori/${d.category}/`}>{catName(d.category)}</a> › {d.region}</nav>
+  <header class="article-head">
+    <span class="kicker">{catName(d.category)} · {d.region}</span>
+    <h1>{d.title}</h1>
+    <p class="dek">{d.description}</p>
+    <div class="author-row">
+      <div class="author">
+        <span class="avatar" aria-hidden="true">{initials}</span>
+        <div><b>{d.author}</b><br/><span class="meta">{fmtDate(d.pubDate)}{d.updatedDate && <> · Diperbarui {fmtDate(d.updatedDate)}</>}</span></div>
+      </div>
+      <div class="share" aria-label="Bagikan artikel">
+        <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener">X</a>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} target="_blank" rel="noopener">Facebook</a>
+        <a href={`https://t.me/share/url?url=${shareUrl}&text=${shareText}`} target="_blank" rel="noopener">Telegram</a>
+        <button type="button" id="copyLink">Salin tautan</button>
+      </div>
+    </div>
+  </header>
+
+  <figure>
+    <img src={d.image} alt={d.title} fetchpriority="high" />
+    {d.imageCaption && <figcaption>{d.imageCaption}</figcaption>}
+  </figure>
+
+  {d.ringkasan.length>0 && (
+    <section class="intinya" aria-label="Ringkasan artikel">
+      <h2>Intinya</h2>
+      <ul>{d.ringkasan.map(r=><li>{r}</li>)}</ul>
+    </section>
+  )}
+
+  <div class="prose"><Content /></div>
+
+  <AdSlot label="Banner dalam artikel — responsif" />
+
+  {d.tags.length>0 && <div class="tags">{d.tags.map(t=><span>#{t}</span>)}</div>}
+</article>
+
+{related.length>0 && (
+  <section class="section">
+    <div class="section-head"><h2>Artikel Terkait</h2><a href={`/kategori/${d.category}/`}>Kanal {catName(d.category)} →</a></div>
+    <div class="grid3">{related.map(p=><ArticleCard post={p} />)}</div>
+  </section>
+)}
+</main>
+<script is:inline>
+  document.getElementById('copyLink')?.addEventListener('click', async (e)=>{
+    try{ await navigator.clipboard.writeText(location.href); e.target.textContent='Tautan tersalin ✓'; }
+    catch{ e.target.textContent=location.href; }
+  });
+</script>
+</Base>

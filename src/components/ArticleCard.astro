@@ -1,0 +1,12 @@
+---
+import { catName, fmtShort } from '../lib/site';
+const { post, showImage=true } = Astro.props;
+const d = post.data;
+---
+<article class="card">
+  {showImage && <a href={`/berita/${post.id}/`}><img src={d.image} alt={d.title} loading="lazy" /></a>}
+  <span class="kicker">{catName(d.category)} · {d.region}</span>
+  <h3><a href={`/berita/${post.id}/`}>{d.title}</a></h3>
+  <p>{d.description}</p>
+  <span class="meta">{d.author} · {fmtShort(d.pubDate)}</span>
+</article>

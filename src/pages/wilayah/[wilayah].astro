@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { REGIONS, slugify } from '../../lib/site';
+export async function getStaticPaths(){
+  return REGIONS.map(r=>({params:{wilayah:slugify(r)},props:{region:r}}));
+}
+const { region } = Astro.props;
+const posts = (await getCollection('berita',({data})=>!data.draft && data.region===region))
+  .sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+---
+<Base title={`Berita ${region}`} description={`Berita dan cerita terbaru dari ${region} di Indonesia Terkini.`}>
+<main class="wrap">
+  <div class="page-head"><span class="kicker">Wilayah</span><h1>{region}</h1><p>Berita, layanan publik, dan cerita warga dari {region}.</p></div>
+  {posts.length ? <div class="grid3">{posts.map(p=><ArticleCard post={p} />)}</div>
+    : <div class="empty">Belum ada artikel dari wilayah ini. Kirim informasi ke redaksi melalui halaman kontak.</div>}
+</main>
+</Base>

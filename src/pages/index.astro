@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { CATEGORIES, REGIONS, slugify, catName, fmtShort } from '../lib/site';
+const posts = (await getCollection('berita', ({data})=>!data.draft)).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+const hero = posts.find(p=>p.data.featured) || posts[0];
+const rest = posts.filter(p=>p.id!==hero.id);
+const side = rest.slice(0,4);
+const latest = posts.slice(0,6);
+const popular = [...posts].sort((a,b)=>b.data.popularScore-a.data.popularScore).slice(0,5);
+const picks = posts.filter(p=>p.data.editorsPick && p.id!==hero.id).slice(0,3);
+const regional = posts.filter(p=>p.data.category==='lokal' || p.data.region!=='Jakarta').slice(0,3);
+---
+<Base>
+<main class="wrap">
+  <div class="ticker"><span><b>TERKINI</b></span><a href={`/berita/${latest[0].id}/`}>{latest[0].data.title}</a></div>
+
+  <section class="hero" aria-label="Berita utama">
+    <article>
+      <span class="kicker">Berita Utama · {catName(hero.data.category)} · {hero.data.region}</span>
+      <h1><a href={`/berita/${hero.id}/`}>{hero.data.title}</a></h1>
+      <p class="dek">{hero.data.description}</p>
+      <p class="byline">Oleh <b>{hero.data.author}</b> · {fmtShort(hero.data.pubDate)}</p>
+      <figure>
+        <a href={`/berita/${hero.id}/`}><img src={hero.data.image} alt={hero.data.title} fetchpriority="high" /></a>
+        {hero.data.imageCaption && <figcaption>{hero.data.imageCaption}</figcaption>}
+      </figure>
+    </article>
+    <aside class="side-list">
+      <h2>Sorotan Redaksi</h2>
+      {side.map(p=>(
+        <article class="mini">
+          <span class="kicker">{catName(p.data.category)}</span>
+          <h3><a href={`/berita/${p.id}/`}>{p.data.title}</a></h3>
+          <p>{p.data.description}</p>
+        </article>
+      ))}
+    </aside>
+  </section>
+
+  <AdSlot label="Banner atas — 728 × 90" />
+
+  <section class="section">
+    <div class="latest">
+      <div>
+        <div class="section-head"><h2>Berita Terbaru</h2><a href="/cari/">Semua berita →</a></div>
+        <ol class="timeline">
+          {latest.map(p=>(
+            <li>
+              <time>{new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}).format(p.data.pubDate)} WIB</time>
+              <div>
+                <span class="kicker">{catName(p.data.category)} · {p.data.region}</span>
+                <h3><a href={`/berita/${p.id}/`}>{p.data.title}</a></h3>
+                <p>{p.data.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <div class="section-head"><h2>Terpopuler</h2></div>
+        <ol class="popular">
+          {popular.map(p=><li><div><span class="kicker">{catName(p.data.category)}</span><h3><a href={`/berita/${p.id}/`}>{p.data.title}</a></h3></div></li>)}
+        </ol>
+        <AdSlot label="Kotak samping — 300 × 250" size="300 × 250" />
+      </div>
+    </div>
+  </section>
+
+  <section class="editors" aria-label="Artikel pilihan">
+    <span class="kicker">Artikel Pilihan</span>
+    <h2>Yang layak dibaca pelan-pelan</h2>
+    <div class="grid3">{picks.map(p=><ArticleCard post={p} />)}</div>
+  </section>
+
+  <section class="section" aria-label="Berita wilayah">
+    <div class="section-head"><h2>Berita Wilayah</h2><a href="/kategori/lokal/">Kanal Lokal →</a></div>
+    <div class="regions">{REGIONS.map(r=><a href={`/wilayah/${slugify(r)}/`}>{r}</a>)}</div>
+    <div class="grid3">{regional.map(p=><ArticleCard post={p} />)}</div>
+  </section>
+
+  {CATEGORIES.slice(0,3).map(cat=>{
+    const items = posts.filter(p=>p.data.category===cat.slug).slice(0,3);
+    return items.length ? (
+      <section class="section">
+        <div class="section-head"><h2>{cat.name}</h2><a href={`/kategori/${cat.slug}/`}>Lihat semua →</a></div>
+        <div class="grid3">{items.map(p=><ArticleCard post={p} />)}</div>
+      </section>
+    ) : null;
+  })}
+
+  <section class="newsletter" id="newsletter">
+    <div>
+      <span class="kicker">Buletin Pagi</span>
+      <h2>Lima berita penting, sebelum kopi habis.</h2>
+      <p>Gratis setiap pagi kerja. Tanpa spam, berhenti kapan saja.</p>
+    </div>
+    <form action="mailto:redaksi@indonesiaterkini.web.id" method="post" enctype="text/plain">
+      <input type="email" name="email" placeholder="Alamat email Anda" required aria-label="Alamat email" />
+      <button type="submit">Daftar gratis</button>
+    </form>
+  </section>
+</main>
+</Base>

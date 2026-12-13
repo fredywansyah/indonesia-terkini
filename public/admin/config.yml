@@ -1,0 +1,65 @@
+# ============================================================
+# Panel Redaksi Indonesia Terkini (Decap CMS)
+# SEBELUM DEPLOY: ganti OWNER/REPO dengan repo GitHub Anda,
+# contoh: fredywansyah/indonesia-terkini
+# dan base_url dengan domain final, contoh:
+# https://indonesiaterkini.web.id
+# ============================================================
+backend:
+  name: github
+  repo: fredywansyah/indonesia-terkini
+  branch: main
+  base_url: https://indonesiaterkini.web.id
+  auth_endpoint: api/auth
+
+site_url: https://indonesiaterkini.web.id
+display_url: https://indonesiaterkini.web.id
+logo_url: https://indonesiaterkini.web.id/logo.svg
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+publish_mode: editorial_workflow
+locale: id
+
+collections:
+  - name: berita
+    label: Berita
+    label_singular: Artikel
+    folder: src/content/berita
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{category}} · {{region}}"
+    sortable_fields: [pubDate, title, category]
+    fields:
+      - { label: "Judul berita", name: title, widget: string }
+      - { label: "Ringkasan / dek (untuk SEO & kartu berita)", name: description, widget: text }
+      - label: Kanal
+        name: category
+        widget: select
+        options:
+          - { label: Politik, value: politik }
+          - { label: Ekonomi, value: ekonomi }
+          - { label: Teknologi, value: teknologi }
+          - { label: Lokal, value: lokal }
+          - { label: Olahraga, value: olahraga }
+          - { label: Gaya Hidup, value: gaya-hidup }
+      - label: Wilayah
+        name: region
+        widget: select
+        options: [Jakarta, Jawa Barat, Jawa Tengah, Jawa Timur, Sumatra, Kalimantan, Sulawesi, "Bali & Nusa Tenggara", "Papua & Maluku"]
+      - { label: Penulis, name: author, widget: string, default: "Redaksi Indonesia Terkini" }
+      - { label: "Tanggal & jam publikasi", name: pubDate, widget: datetime }
+      - { label: "Tanggal pembaruan (opsional)", name: updatedDate, widget: datetime, required: false }
+      - { label: "Foto utama", name: image, widget: image, default: /images/hero-jakarta.jpg }
+      - { label: "Keterangan foto & sumber", name: imageCaption, widget: string, required: false }
+      - { label: "Jadikan berita utama (hero)", name: featured, widget: boolean, default: false }
+      - { label: "Artikel pilihan redaksi", name: editorsPick, widget: boolean, default: false }
+      - { label: "Skor populer (0–100, untuk daftar Terpopuler)", name: popularScore, widget: number, value_type: int, min: 0, max: 100, default: 50 }
+      - { label: Tag, name: tags, widget: list, required: false }
+      - label: "Intinya (3 poin ringkasan di awal artikel)"
+        name: ringkasan
+        widget: list
+        required: false
+      - { label: "Simpan sebagai draf (tidak terbit)", name: draft, widget: boolean, default: false }
+      - { label: "Isi artikel", name: body, widget: markdown }
