@@ -5,7 +5,7 @@ category: lokal
 region: "Jakarta"
 author: "Redaksi Indonesia Terkini"
 pubDate: 2026-12-28T07:00:00+07:00
-image: "/images/ilustrasi-penipuan-jastip-tiket-bts.svg"
+image: "/images/ilustrasi-penipuan-jastip-tiket-bts.jpg"
 imageCaption: "Foto ilustrasi"
 featured: true
 editorsPick: true

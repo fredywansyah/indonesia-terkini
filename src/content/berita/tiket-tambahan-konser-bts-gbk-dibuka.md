@@ -5,7 +5,7 @@ category: gaya-hidup
 region: "Jakarta"
 author: "Redaksi Indonesia Terkini"
 pubDate: 2026-12-26T07:00:00+07:00
-image: "/images/ilustrasi-tiket-tambahan-konser-bts-gbk.svg"
+image: "/images/ilustrasi-tiket-tambahan-konser-bts-gbk.jpg"
 imageCaption: "Foto ilustrasi"
 featured: true
 editorsPick: true

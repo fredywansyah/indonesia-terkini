@@ -5,7 +5,7 @@ category: politik
 region: "Jakarta"
 author: "Redaksi Indonesia Terkini"
 pubDate: 2026-12-27T07:00:00+07:00
-image: "/images/ilustrasi-sby-ingatkan-tni-polri.svg"
+image: "/images/ilustrasi-sby-ingatkan-tni-polri.jpg"
 imageCaption: "Foto ilustrasi"
 featured: true
 editorsPick: true

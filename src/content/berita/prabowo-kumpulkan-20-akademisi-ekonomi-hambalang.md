@@ -5,7 +5,7 @@ category: ekonomi
 region: "Bogor"
 author: "Redaksi Indonesia Terkini"
 pubDate: 2026-12-27T07:05:00+07:00
-image: "/images/ilustrasi-prabowo-akademisi-ekonomi-hambalang.svg"
+image: "/images/ilustrasi-prabowo-akademisi-ekonomi-hambalang.jpg"
 imageCaption: "Foto ilustrasi"
 featured: false
 editorsPick: true

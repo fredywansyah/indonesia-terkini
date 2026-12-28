@@ -5,7 +5,7 @@ category: politik
 region: "Jakarta"
 author: "Redaksi Indonesia Terkini"
 pubDate: 2026-12-26T07:05:00+07:00
-image: "/images/ilustrasi-kemhan-bantah-rudal-s400-turki.svg"
+image: "/images/ilustrasi-kemhan-bantah-rudal-s400-turki.jpg"
 imageCaption: "Foto ilustrasi"
 featured: false
 editorsPick: true

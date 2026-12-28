@@ -5,7 +5,7 @@ category: ekonomi
 region: "Bogor"
 author: "Redaksi Indonesia Terkini"
 pubDate: 2026-12-25T07:00:00+07:00
-image: "/images/ilustrasi-prabowo-rapat-hambalang-malam-natal.svg"
+image: "/images/ilustrasi-prabowo-rapat-hambalang-malam-natal.jpg"
 imageCaption: "Foto ilustrasi"
 featured: true
 editorsPick: true

@@ -5,7 +5,7 @@ category: lokal
 region: "Jakarta"
 author: "Redaksi Indonesia Terkini"
 pubDate: 2026-12-25T07:05:00+07:00
-image: "/images/ilustrasi-misa-malam-natal-katedral-jakarta.svg"
+image: "/images/ilustrasi-misa-malam-natal-katedral-jakarta.jpg"
 imageCaption: "Foto ilustrasi"
 featured: false
 editorsPick: true

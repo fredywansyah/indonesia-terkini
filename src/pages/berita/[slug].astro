@@ -23,9 +23,9 @@ const jsonLd = {
   image:[new URL(d.image, Astro.site).href],
   datePublished:d.pubDate.toISOString(),
   dateModified:(d.updatedDate||d.pubDate).toISOString(),
-  author:{'@type':'Person',name:d.author},
-  publisher:{'@type':'Organization',name:SITE.name,logo:{'@type':'ImageObject',url:new URL('/logo.svg',Astro.site).href}},
-  mainEntityOfPage:url, articleSection:catName(d.category), keywords:d.tags.join(', '),
+  author:{'@type':d.author.startsWith('Redaksi')?'Organization':'Person',name:d.author,url:new URL('/redaksi/',Astro.site).href},
+  publisher:{'@type':'Organization',name:SITE.name,logo:{'@type':'ImageObject',url:new URL('/images/og-default.png',Astro.site).href}},
+  mainEntityOfPage:{'@type':'WebPage','@id':url}, inLanguage:'id-ID', articleSection:catName(d.category), keywords:d.tags.join(', '),
 };
 ---
 <Base title={d.title} description={d.description} image={d.image} type="article" jsonLd={jsonLd}>

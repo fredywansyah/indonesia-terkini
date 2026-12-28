@@ -5,7 +5,7 @@ category: lokal
 region: "Karawang"
 author: "Redaksi Indonesia Terkini"
 pubDate: 2026-12-28T07:05:00+07:00
-image: "/images/ilustrasi-contraflow-tol-japek-arus-balik.svg"
+image: "/images/ilustrasi-contraflow-tol-japek-arus-balik.jpg"
 imageCaption: "Foto ilustrasi"
 featured: false
 editorsPick: true

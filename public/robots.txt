@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin/
 
 Sitemap: https://indonesiaterkini.web.id/sitemap-index.xml
+Sitemap: https://indonesiaterkini.web.id/news-sitemap.xml
