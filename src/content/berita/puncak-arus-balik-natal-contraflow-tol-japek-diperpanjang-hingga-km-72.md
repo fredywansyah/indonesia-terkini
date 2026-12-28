@@ -1,7 +1,7 @@
 ---
 title: "Puncak Arus Balik Natal, Contraflow Tol Japek Diperpanjang hingga Km 72"
 description: "Contraflow satu lajur Tol Jakarta–Cikampek arah Jakarta diperpanjang bertahap hingga Km 72–Km 47 pada Minggu malam, 27 Desember 2026, saat puncak arus balik Natal."
-category: transportasi
+category: lokal
 region: "Karawang"
 author: "Redaksi Indonesia Terkini"
 pubDate: 2026-12-28T07:05:00+07:00

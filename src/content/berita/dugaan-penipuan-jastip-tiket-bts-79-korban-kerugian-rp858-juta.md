@@ -1,7 +1,7 @@
 ---
 title: "Dugaan Penipuan Jastip Tiket BTS: 79 Korban, Kerugian Rp858 Juta, Uang Dipakai untuk DP Rumah"
 description: "Polda Metro Jaya mendalami dugaan penipuan jasa titip tiket konser BTS dengan 79 orang diduga menjadi korban dan kerugian sementara Rp858.024.500."
-category: hukum
+category: lokal
 region: "Jakarta"
 author: "Redaksi Indonesia Terkini"
 pubDate: 2026-12-28T07:00:00+07:00
